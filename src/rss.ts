@@ -3,8 +3,8 @@
  *
  * It is not a full XML parser: it pulls `<item>` (RSS) and `<entry>` (Atom)
  * blocks and reads their `<title>` and link, which is all the feeds trendcat
- * consumes (RSS 2.0 from Google News, RDF/RSS 1.0 from Hatena, and Atom from
- * Reddit) actually need. RSS links are element text (`<link>url</link>`);
+ * consumes (RSS 2.0 from Google News and RDF/RSS 1.0 from Hatena) actually
+ * need; Atom is read too. RSS links are element text (`<link>url</link>`);
  * Atom links are an attribute (`<link href="url"/>`). Keeping this a pure
  * string transform makes it trivial to unit test against fixtures.
  */

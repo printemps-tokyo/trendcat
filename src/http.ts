@@ -6,8 +6,8 @@ export const USER_AGENT = "trendcat/0.1 (+https://github.com/printemps-tokyo/tre
 export const DEFAULT_TIMEOUT_MS = 10_000;
 
 /** Fetch a URL and return its body text, throwing on a non-2xx status. A
- * source can pass its own `userAgent` (Reddit, for example, blocks requests
- * that do not look like a browser). Every request is aborted after
+ * source can pass its own `userAgent` when an endpoint refuses the default
+ * one. Every request is aborted after
  * `timeoutMs` so a stalled endpoint cannot hang the caller. */
 export async function fetchText(
   url: string,

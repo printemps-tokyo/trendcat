@@ -89,8 +89,16 @@ describe("googleNewsUrl", () => {
 
 describe("selectSources", () => {
   it("resolves ids in order and rejects unknown ones", () => {
-    expect(selectSources(["reddit", "hackernews"]).map((s) => s.id)).toEqual(["reddit", "hackernews"]);
+    expect(selectSources(["lobsters", "hackernews"]).map((s) => s.id)).toEqual(["lobsters", "hackernews"]);
     expect(ALL_SOURCES.map((s) => s.id)).toContain("wikipedia");
-    expect(() => selectSources(["nope"])).toThrow();
+    expect(() => selectSources(["nope"])).toThrow(/unknown source "nope"/);
+    expect(() => selectSources(["toString"])).toThrow(/unknown source "toString"/);
+  });
+
+  it("explains why a removed source is gone", () => {
+    expect(ALL_SOURCES.map((s) => s.id)).not.toContain("reddit");
+    expect(() => selectSources(["hackernews", "reddit"])).toThrow(
+      'source "reddit" was removed in 0.2.0: Reddit stopped serving RSS feeds on 2026-11-13',
+    );
   });
 });

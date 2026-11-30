@@ -1,6 +1,6 @@
 # trendcat
 
-> Aggregate what's trending now from Hacker News, Lobsters, Reddit, Wikipedia, Hatena, and Google News. Zero-dependency CLI.
+> Aggregate what's trending now from Hacker News, Lobsters, Wikipedia, Hatena, and Google News. Zero-dependency CLI.
 
 [![CI](https://github.com/printemps-tokyo/trendcat/actions/workflows/ci.yml/badge.svg)](https://github.com/printemps-tokyo/trendcat/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
@@ -49,7 +49,7 @@ Then run `trendcat …` (after `npm link`), or `node dist/cli.js …` from the c
 ```bash
 trendcat                          # all sources, 10 items each, Markdown
 trendcat --limit 5                # fewer items per source
-trendcat --source hackernews,reddit
+trendcat --source hackernews,lobsters
 trendcat --lang en                # Wikipedia + Google News in English/US
 trendcat --format json -o trends.json
 ```
@@ -69,7 +69,6 @@ trendcat --format json -o trends.json
 | --- | --- | --- |
 | `hackernews` | Hacker News front page | Official Firebase API |
 | `lobsters` | Lobsters hottest stories | Public JSON endpoint (no auth) |
-| `reddit` | r/popular top of the day | Public Atom feed (no auth) |
 | `wikipedia` | Most-viewed articles (prev. day) | Wikimedia Pageviews REST API |
 | `hatena` | Hatena Bookmark hot entries (JP) | Public RSS |
 | `googlenews` | Google News top stories | Public RSS |
@@ -81,10 +80,12 @@ sources are global.
 If a source fails (network error, rate limit, timeout, ...), trendcat prints
 it as `_unavailable_` and still shows the rest. Every request is aborted after
 `--timeout` milliseconds (10 seconds by default), so a stalled endpoint cannot
-hang the CLI. Reddit blocks its `.json` API for
-non-browser clients, so trendcat reads Reddit's public Atom feed instead; that
-feed can still rate-limit (`HTTP 429`) under frequent use, which also degrades
-gracefully.
+hang the CLI.
+
+The `reddit` source was removed in 0.2.0: Reddit stopped serving its RSS
+feeds on 2026-11-13, and its `.json` API refuses unauthenticated clients, so
+there is nothing left to read without an account. `--source reddit` now
+fails with that reason.
 
 ## Notes
 
@@ -101,9 +102,9 @@ A source is just an object with a `fetchTrends` method that returns normalized
 sources are easy to add and test:
 
 ```ts
-import { parseRedditListing, renderMarkdown } from "@printemps-tokyo/trendcat";
+import { parseRss } from "@printemps-tokyo/trendcat";
 
-const items = parseRedditListing(listingJson, 10); // pure, no network
+const items = parseRss(feedXml, 10); // pure, no network: [{ title, link }, ...]
 ```
 
 ## License

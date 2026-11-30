@@ -1,7 +1,7 @@
 {
   "name": "@printemps-tokyo/trendcat",
-  "version": "0.1.0",
-  "description": "Aggregate what's trending now from Hacker News, Reddit, Wikipedia, Hatena, and Google News. Zero-dependency CLI.",
+  "version": "0.2.0",
+  "description": "Aggregate what's trending now from Hacker News, Lobsters, Wikipedia, Hatena, and Google News. Zero-dependency CLI.",
   "type": "module",
   "license": "MIT",
   "author": "printemps.tokyo <develop@printemps.tokyo>",
@@ -17,7 +17,6 @@
     "trends",
     "trending",
     "hacker-news",
-    "reddit",
     "cli"
   ],
   "engines": {

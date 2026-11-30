@@ -10,7 +10,7 @@ const results: SourceResult[] = [
       { rank: 2, title: "Another", score: 50 },
     ],
   },
-  { id: "reddit", label: "Reddit", items: [], error: "HTTP 429 for ..." },
+  { id: "lobsters", label: "Lobsters", items: [], error: "HTTP 429 for ..." },
 ];
 
 describe("renderMarkdown", () => {
@@ -20,7 +20,7 @@ describe("renderMarkdown", () => {
     expect(md).toContain("## Hacker News");
     expect(md).toContain("1. A cool project (1,234) <https://a>");
     expect(md).toContain("2. Another (50)");
-    expect(md).toContain("## Reddit");
+    expect(md).toContain("## Lobsters");
     expect(md).toContain("_unavailable: HTTP 429 for ..._");
   });
 });

@@ -2,7 +2,7 @@
  * Public API for trendcat.
  *
  * `trendcat` aggregates what is trending now from several public sources
- * (Hacker News, Reddit, Wikipedia, Hatena Bookmark, Google News) into one
+ * (Hacker News, Lobsters, Wikipedia, Hatena Bookmark, Google News) into one
  * Markdown or JSON digest. Each source separates its network fetch from a pure
  * parser, and those parsers are exported here so they can be reused and tested
  * without touching the network.
@@ -15,10 +15,10 @@ export type { RssItem } from "./rss.js";
 
 export {
   ALL_SOURCES,
+  REMOVED_SOURCES,
   selectSources,
   hackernews,
   lobsters,
-  reddit,
   wikipedia,
   hatena,
   googlenews,

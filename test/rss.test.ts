@@ -39,16 +39,14 @@ describe("parseRss", () => {
     expect(parseRss(rdf)).toEqual([{ title: "Hot Entry", link: "https://h/1" }]);
   });
 
-  it("parses Atom entries with href-attribute links (Reddit feed)", () => {
+  it("parses Atom entries with href-attribute links", () => {
     const atom = `<feed xmlns="http://www.w3.org/2005/Atom">
       <entry>
-        <title>A reddit post</title>
-        <link href="https://www.reddit.com/r/popular/comments/abc/a_reddit_post/" />
-        <id>t3_abc</id>
+        <title>An Atom entry</title>
+        <link href="https://example.com/posts/abc" />
+        <id>urn:example:abc</id>
       </entry>
     </feed>`;
-    expect(parseRss(atom)).toEqual([
-      { title: "A reddit post", link: "https://www.reddit.com/r/popular/comments/abc/a_reddit_post/" },
-    ]);
+    expect(parseRss(atom)).toEqual([{ title: "An Atom entry", link: "https://example.com/posts/abc" }]);
   });
 });
